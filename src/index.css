@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cs-text-base: 21px;
+  --cs-text-sm: 17px;
+  --cs-text-lg: 24px;
+  --cs-heading: 34px;
+  --cs-subheading: 26px;
+}
+
+html[data-text-size='sm'] {
+  --cs-text-base: 18px;
+  --cs-text-sm: 15px;
+  --cs-text-lg: 21px;
+  --cs-heading: 30px;
+  --cs-subheading: 23px;
+}
+
+html[data-text-size='md'] {
+  --cs-text-base: 21px;
+  --cs-text-sm: 17px;
+  --cs-text-lg: 24px;
+  --cs-heading: 34px;
+  --cs-subheading: 26px;
+}
+
+html[data-text-size='lg'] {
+  --cs-text-base: 24px;
+  --cs-text-sm: 19px;
+  --cs-text-lg: 28px;
+  --cs-heading: 38px;
+  --cs-subheading: 30px;
+}
+
+html[data-text-size='xl'] {
+  --cs-text-base: 27px;
+  --cs-text-sm: 22px;
+  --cs-text-lg: 31px;
+  --cs-heading: 42px;
+  --cs-subheading: 33px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family:
+      'Noto Sans',
+      'Noto Sans Tamil',
+      'Noto Sans Devanagari',
+      'Noto Sans Telugu',
+      'Noto Sans Malayalam',
+      'Noto Sans Kannada',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    font-size: var(--cs-text-base);
+    line-height: 1.55;
+    background: linear-gradient(
+      125deg,
+      #f3e8ff 0%,
+      #e0f2fe 26%,
+      #ccfbf1 52%,
+      #ffedd5 78%,
+      #fce7f3 100%
+    );
+    background-size: 240% 240%;
+    animation: gradient-shift 18s ease infinite;
+    background-attachment: fixed;
+    color: #0f172a;
+  }
+
+  *:focus-visible {
+    outline: 3px solid #7c3aed;
+    outline-offset: 3px;
+  }
+}
+
+.cs-glass {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Readable Dark Mode */
+html[data-theme='dark'] body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #134e4a 75%, #1e293b 100%) !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .cs-hc-surface {
+  background: rgba(15, 23, 42, 0.88) !important;
+  background-image: none !important;
+  border-color: rgba(167, 139, 250, 0.45) !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .cs-hc-surface h1,
+html[data-theme='dark'] .cs-hc-surface h2,
+html[data-theme='dark'] .cs-hc-surface h3,
+html[data-theme='dark'] .cs-hc-surface p,
+html[data-theme='dark'] .cs-hc-surface span,
+html[data-theme='dark'] .cs-hc-surface label {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .cs-hc-muted {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] select {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #64748b !important;
+}
+
+/* High-Contrast Accessibility Mode (takes precedence over dark/light gradients) */
+html[data-high-contrast='true'] body {
+  background: #ffffff !important;
+  background-image: none !important;
+  animation: none !important;
+  color: #000000 !important;
+}
+
+html[data-high-contrast='true'] .cs-hc-surface {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #000000 !important;
+  border-width: 3px !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+html[data-high-contrast='true'] .cs-hc-surface h1,
+html[data-high-contrast='true'] .cs-hc-surface h2,
+html[data-high-contrast='true'] .cs-hc-surface h3,
+html[data-high-contrast='true'] .cs-hc-surface p,
+html[data-high-contrast='true'] .cs-hc-surface label {
+  color: #000000 !important;
+}
+
+html[data-high-contrast='true'] .cs-hc-muted {
+  color: #111827 !important;
+}
+
+html[data-high-contrast='true'] .cs-hc-bg-hide {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    animation: none !important;
+  }
+  .animate-sos-pulse,
+  .animate-heartbeat,
+  .animate-gradient-shift,
+  .animate-mesh-float,
+  .animate-wave-bar {
+    animation: none !important;
+  }
+}
+
+.cs-body {
+  font-size: var(--cs-text-base);
+  line-height: 1.55;
+}
+
+.cs-sm {
+  font-size: var(--cs-text-sm);
+  line-height: 1.45;
+}
+
+.cs-lg {
+  font-size: var(--cs-text-lg);
+  line-height: 1.4;
+}
+
+.cs-heading {
+  font-size: var(--cs-heading);
+  line-height: 1.25;
+}
+
+.cs-subheading {
+  font-size: var(--cs-subheading);
+  line-height: 1.3;
+}
